@@ -23,11 +23,11 @@ MODEL_ID_MAP: dict[str, str] = {
     "inclusionAI/LLaDA-2.1-Mini": "llada21-mini",
     "NVlabs/dParallel-Dream-7B": "dparallel-dream",
     "NVlabs/dParallel-LLaDA-8B": "dparallel-llada",
-    "JetAstra/SDAR-1.7B": "sdar-1.7b",
-    "JetAstra/SDAR-4B": "sdar-4b",
-    "JetAstra/SDAR-8B": "sdar-8b",
-    "Gen-Verse/SDAR-TraDo-4B": "sdar-trado-4b",
-    "Gen-Verse/SDAR-TraDo-8B": "sdar-trado-8b",
+    "JetLM/SDAR-1.7B-Chat": "sdar-1.7b",
+    "JetLM/SDAR-4B-Chat": "sdar-4b",
+    "JetLM/SDAR-8B-Chat": "sdar-8b",
+    "Gen-Verse/TraDo-4B-Instruct": "sdar-trado-4b",
+    "Gen-Verse/TraDo-8B-Instruct": "sdar-trado-8b",
 }
 
 # Maps internal unmasking method name to GitHub Pages strategy_id.
