@@ -58,6 +58,18 @@ class TestMappingCompleteness:
         """MODEL_ID_MAP should have at least the known models."""
         assert len(MODEL_ID_MAP) >= 4  # at least the 4 local models
 
+    def test_model_map_covers_committed_results(self):
+        """Every model_name under results/ must map, or pb export drops it."""
+        results_dir = Path(__file__).resolve().parent.parent / "results"
+        model_names = {
+            json.loads(path.read_text(encoding="utf-8")).get("model_name")
+            for path in results_dir.rglob("results_*.json")
+        }
+        if not model_names:
+            pytest.skip("no committed results")
+        missing = sorted(name for name in model_names if get_model_id(name) is None)
+        assert not missing, f"MODEL_ID_MAP is missing models: {missing}"
+
 
 # ---------------------------------------------------------------------------
 # Mapping helper tests
